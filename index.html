@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Alarm</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>⏰ AI Voice Alarm</h1>
+
+        <input type="text" id="task" placeholder="Enter your task">
+
+        <input type="time" id="alarmTime">
+
+        <button onclick="setAlarm()">Set Alarm</button>
+
+        <h3>Saved Alarms</h3>
+        <ul id="saved"></ul>
+    </div>
+
+    <!-- Connect JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
