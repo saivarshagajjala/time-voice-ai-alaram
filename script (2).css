@@ -1,0 +1,33 @@
+function setAlarm() {
+    const task = document.getElementById("task").value;
+    const time = document.getElementById("alarmTime").value;
+
+    document.getElementById("saved").innerHTML =
+        task + " at " + time;
+
+    alert("Alarm Set for " + time);
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #eff6ff;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li button {
+    width: auto;
+    padding: 5px 10px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
