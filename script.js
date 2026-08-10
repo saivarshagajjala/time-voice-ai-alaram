@@ -1,22 +1,11 @@
-let alarmTime = "";
-let alarmTask = "";
+let alarms = [];
 
-function setAlarm() {
-    alarmTask = document.getElementById("task").value;
-    alarmTime = document.getElementById("alarmTime").value;
-
-    if (alarmTask === "" || alarmTime === "") {
-        alert("Please enter task and time");
-        return;
-    }
-
-    document.getElementById("saved").innerHTML =
-        "📝 " + alarmTask + " at ⏰ " + alarmTime;
-
-    alert("Alarm Set Successfully!");
+// Ask notification permission
+if (Notification.permission !== "granted") {
+    Notification.requestPermission();
 }
 
-// Create beep sound
+// 🔊 Beep sound
 function beep() {
     const audioContext = new (window.AudioContext || window.webkitAudioContext)();
     const oscillator = audioContext.createOscillator();
@@ -26,19 +15,46 @@ function beep() {
     gainNode.connect(audioContext.destination);
 
     oscillator.frequency.value = 800;
-    oscillator.type = "sine";
-
     oscillator.start();
 
-    setTimeout(() => {
-        oscillator.stop();
-    }, 500);
+    setTimeout(() => oscillator.stop(), 500);
 }
 
-// Check every second
-setInterval(function () {
+// ➕ Add alarm
+function setAlarm() {
+    const task = document.getElementById("task").value;
+    const time = document.getElementById("alarmTime").value;
 
-    if (alarmTime === "") return;
+    if (task === "" || time === "") {
+        alert("Please enter task and time");
+        return;
+    }
+
+    alarms.push({ task, time });
+
+    const list = document.getElementById("saved");
+    const item = document.createElement("li");
+
+    item.innerHTML = `
+        <span>📝 ${task} at ⏰ ${time}</span>
+        <button onclick="removeAlarm(this)">❌</button>
+    `;
+
+    list.appendChild(item);
+
+    document.getElementById("task").value = "";
+    document.getElementById("alarmTime").value = "";
+
+    alert("Alarm Added!");
+}
+
+// ❌ Remove alarm
+function removeAlarm(button) {
+    button.parentElement.remove();
+}
+
+// ⏰ Check alarms every second
+setInterval(() => {
 
     const now = new Date();
 
@@ -46,21 +62,33 @@ setInterval(function () {
         String(now.getHours()).padStart(2, '0') + ":" +
         String(now.getMinutes()).padStart(2, '0');
 
-    if (currentTime === alarmTime) {
+    alarms.forEach((alarm, index) => {
 
-        // 🔊 Double beep
-        beep();
-        setTimeout(beep, 700);
+        if (alarm.time === currentTime) {
 
-        // 🎙️ AI Voice
-        const speech = new SpeechSynthesisUtterance(
-            "Hello! Time to " + alarmTask
-        );
+            // 🔊 Double beep
+            beep();
+            setTimeout(beep, 700);
 
-        speech.lang = "en-US";
-        speechSynthesis.speak(speech);
+            // 🎙️ AI voice
+            const speech = new SpeechSynthesisUtterance(
+                "Hello! Time to " + alarm.task
+            );
 
-        alarmTime = "";
-    }
+            speech.lang = "en-US";
+            speechSynthesis.speak(speech);
+
+            // 🔔 Notification
+            if (Notification.permission === "granted") {
+                new Notification("⏰ TimeVoice Reminder", {
+                    body: "Time to " + alarm.task,
+                    icon: "https://cdn-icons-png.flaticon.com/512/992/992700.png"
+                });
+            }
+
+            // Remove completed alarm
+            alarms.splice(index, 1);
+        }
+    });
 
 }, 1000);
