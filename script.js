@@ -1,4 +1,3 @@
-
 let alarmTime = "";
 let alarmTask = "";
 
@@ -17,6 +16,25 @@ function setAlarm() {
     alert("Alarm Set Successfully!");
 }
 
+// Create beep sound
+function beep() {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    oscillator.frequency.value = 800;
+    oscillator.type = "sine";
+
+    oscillator.start();
+
+    setTimeout(() => {
+        oscillator.stop();
+    }, 500);
+}
+
 // Check every second
 setInterval(function () {
 
@@ -30,12 +48,9 @@ setInterval(function () {
 
     if (currentTime === alarmTime) {
 
-        // 🔊 Beep sound
-        const audio = new Audio(
-            "https://www.soundjay.com/buttons/sounds/beep-07.mp3"
-        );
-
-        audio.play();
+        // 🔊 Double beep
+        beep();
+        setTimeout(beep, 700);
 
         // 🎙️ AI Voice
         const speech = new SpeechSynthesisUtterance(
@@ -43,12 +58,9 @@ setInterval(function () {
         );
 
         speech.lang = "en-US";
-        speech.rate = 1;
-
         speechSynthesis.speak(speech);
 
-        // Stop repeating
         alarmTime = "";
     }
 
-}, 1000);   
+}, 1000);
