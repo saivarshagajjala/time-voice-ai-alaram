@@ -10,3 +10,14 @@ This is a voice-based alarm application.
 - HTML
 - CSS
 - JavaScript
+
+## Project Overview
+
+Timevoice AI Alarm is a voice-based alarm
+and reminder application designed to help
+users manage their daily activities.
+
+## Project Goal
+
+To make daily reminders and alarm management
+easier through voice-based interactions.
