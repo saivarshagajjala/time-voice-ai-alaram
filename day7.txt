@@ -1,0 +1,6 @@
+GitHub Day 7 Learning
+
+Today I learned:
+1. What is a branch?
+2. How to create a new branch.
+3. How to work separately from main.
